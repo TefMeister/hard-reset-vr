@@ -48,3 +48,25 @@ first thing to measure (`r_shadows 0` live through the console, then back).
 
 1. baseline; 2. `readback_copy_thread=1`; 3. + `d3d9_dxvk.txt`; 4. console `r_shadows 0` (only to measure the
 share), then `r_shadows_caster_cull_size` up. Then the same at 1920x1080. The game is back on 1280x720 now.
+
+## 23:30-23:50, measured on the simulator at the street spot, 1280x720 (Tefa's yes) `[measured 2026-11-28, n=1 each, 10 s]`
+
+| step | frames a second (median) | draws a frame | eye copy |
+| --- | --- | --- | --- |
+| A as before | 61 | 6,046 | 1.63 ms on the game thread |
+| A + console `r_shadows 0` | 62 | 5,495 | |
+| B the copy on its own thread | 63 | 6,047 | 1.71 ms on its own thread; every frame handed over, 0 waits, 0 skips |
+| C B + DXVK 3.2 | the level never finished loading | | |
+
+- Shadows are ~550 of the ~6,000 draws and worth ~1 frame a second: not the lever. The copy thread works but gives
+  only ~2 (expected ~6): the frame is not one simple sum.
+- **DXVK**: `hardreset_d3d9.log` "DxvkMemoryAllocator: Memory allocation failed, size 6668960" with the graphics card's
+  memory almost empty: the game ran out of its own address space. `hardreset.exe` is 32-bit WITHOUT the
+  large-address-aware flag (characteristics 0x103): 2 GB in all. The load hung on its loading screen (bar not moving,
+  console `quit` ignored); the save was untouched (fingerprint acc930ad...).
+- Our own share of the 2 GB: the 10 graft files (~23 MB each, kept whole) plus their textures' copies in the managed
+  pool, ~450 MB, though only 4 files differ (cln3-5 the same, nrg1-5 the same). `hr_graft.c` now loads a file that is
+  byte for byte the same as an earlier morph's only once and shares it `[compile-verified]`, saving ~270 MB.
+  Not yet installed (the hung game holds d3d9.dll).
+- Left on: `readback_copy_thread=1`, `d3d9_dxvk.txt` present (take it away before Tefa's next run unless DXVK is
+  made to fit).
