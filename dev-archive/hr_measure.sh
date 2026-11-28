@@ -15,7 +15,7 @@ bash "$D/hr_start_simulator.sh" 2>&1 | grep -E "gave up|not in play|menu not" | 
 if ! tail -c 30000 "$L" | grep -aq "weapon: morph [0-9]"; then echo "$tag: NOT IN PLAY"; bash "$D/hr_stop.sh"; exit 2; fi
 grep -a -E "DXVK|real d3d9.dll|eye copy runs|eye swapchains" "$L" | cut -c16-130 | sort -u | sed 's/^/   /'
 measure() {
-    sleep 14
+    sleep 14; [ -n "${SETTLE_EXTRA:-}" ] && sleep "$SETTLE_EXTRA"
     python - "$L" "$1" <<'EOF'
 import re, statistics, sys
 t = open(sys.argv[1], "rb").read()[-400000:].decode("latin1").splitlines()

@@ -70,3 +70,26 @@ share), then `r_shadows_caster_cull_size` up. Then the same at 1920x1080. The ga
   Not yet installed (the hung game holds d3d9.dll).
 - Left on: `readback_copy_thread=1`, `d3d9_dxvk.txt` present (take it away before Tefa's next run unless DXVK is
   made to fit).
+
+## 23:50-00:06, the 4 GB flag and DXVK (Tefa: "6 quit it 7 yes please"; "7 yep") `[measured 2026-11-29, n=1 each]`
+
+- The hung DXVK game had closed by itself at 23:50:33 before it was ended (the log: the runtime ended the session).
+- **`HardReset.exe` given the large-address-aware flag** (characteristics 0x103 -> 0x123, PE checksum 0x6ede62 ->
+  0x6ede82; 2 bytes; no SteamStub section, so no DRM wrapper). Original beside it: `HardReset.exe.original-before-4gb-patch`
+  (sha256 eb41286a07dec8b2...). Steam's "verify files" would also put the original back.
+- DXVK + 4 GB: crashed at start, before CreateDevice. `crash.txt` 23:58: EXCEPTION_ACCESS_VIOLATION writing
+  0x7064E280 inside Steam's overlay (`gameoverlayrenderer.dll`, near VulkanSteamOverlaySetWindowType /
+  OverlayHookD3D3); memory then: 3.7 GB free, so the flag itself works. Its "Saved dump file" box ignored posted
+  BM_CLICK and WM_COMMAND IDOK; Tefa clicked it.
+- 4 GB alone (Windows' d3d9, copy thread): 60 fps (59-62), 6,031 draws a frame: no harm, no gain.
+- **DXVK + 4 GB + Steam overlay's Vulkan layer off** (`d3d9_proxy.c` sets `DISABLE_VK_LAYER_VALVE_steam_overlay_1=1` for
+  the process just before loading DXVK): no crash, no DXVK errors, level loaded. In play: **68 fps median (52-75),
+  6,050 draws a frame, the graphics card 32% busy**, against 60-63 without DXVK at the same spot. About +10%.
+- Two DXVK faults seen: (1) behind Tefa's windows the game paused itself (pause menu up twice; the add-on's focus
+  keeper reported 0 hidden deactivations, so the game learnt of the lost focus some other way under DXVK);
+  (2) a 2-second stall (3-4 fps) when play resumed: DXVK building shaders the first time it sees them.
+- What this says: even with the driver work moved to another core, the game stays near 70 with the card a third
+  busy. The rest is the game's own processor work for two eyes (it walks and sets up the scene once per eye).
+- Left for Tefa's next start: DXVK switched OFF (`d3d9_dxvk.txt` removed; `d3d9_dxvk.dll` stays), the copy thread ON
+  (`readback_copy_thread=1`, every frame handed over, no waits), the shared graft files, the 4 GB flag ON,
+  1280x720. Save untouched (acc930ad...).
