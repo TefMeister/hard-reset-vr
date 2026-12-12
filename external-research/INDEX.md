@@ -1,6 +1,8 @@
 # Research index
 
-**Last `/gr` pass: 2026-11-28 — CHECK-IN.** Inbox empty. The 11-28 headset crash inside Virtual Desktop's 32-bit Oculus runtime: no public report of that file crashing; one topic.
+**Last `/gr` pass: 2026-12-12 — CHECK-IN.** Frame-rate row: the public split between the game's own two-eye way (everything twice) and 3D Vision Automatic / Unity double-wide (scene work once, only the calls twice), so time our forwarded draws to see whose the 2.6 microseconds are; DXVK 3.2.1 turns descriptor heaps off on RTX 50 cards and fixes a shader-compiler lock-up; wiz3D moved; still no Hard Reset VR mod by others; one topic.
+
+_Previous: **Last `/gr` pass: 2026-11-28 — CHECK-IN.** Inbox empty. The 11-28 headset crash inside Virtual Desktop's 32-bit Oculus runtime: no public report of that file crashing; one topic._
 
 _Previous: **Last `/gr` pass: 2026-11-25 — CHECK-IN.** Inbox empty; watch check: one search, still no Hard Reset (Redux) VR mod found. Nothing new._
 
@@ -32,6 +34,7 @@ write-up in `topics/`. Status tags:
 
 | Date | Topic | Status | Why it matters |
 | --- | --- | --- | --- |
+| 2026-12-12 | [Halving the doubled draws: draw once, repeat each draw for the second eye ourselves; DXVK 3.2.1 on RTX 50 cards](topics/2026-12-12-draw-once-reissue-per-eye-and-dxvk-3-2-1.md) | 🆕 | The game's Direct Mode runs its whole scene work per eye; the Automatic way repeats only the calls. Time our forwarded draws to split the 2.6 us; count per-eye shadow-map draws; check the DXVK log for descriptor heaps before moving to 3.2.1. |
 | 2026-11-28 | [A crash inside Virtual Desktop's 32-bit Oculus runtime](topics/2026-11-28-virtual-desktop-32-bit-runtime-crash.md) | 🆕 | No public report of `VirtualDesktop.LibOVRRT32_1.dll` crashing; why an Oculus-API DLL is loaded at all is the open question. |
 | 2026-10-23 | [No public tool for the model files](topics/2026-10-23-no-public-tool-for-the-model-files.md) | 🆕 | Searched negative: the only public modders edited fonts, text, HUD animations and textures; our own drawn hands stay the route. |
 | 2026-10-07 | [SteamVR 2.17 ships a 32-bit OpenXR runtime](topics/2026-10-07-steamvr-2-17-ships-a-32-bit-openxr-runtime.md) | 🆕 | Answers the home-PC row: point `runtime_json=` at `steamxr_win32.json`, VDXR as fallback |
