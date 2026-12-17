@@ -538,3 +538,18 @@ blend into the back of each gun.
   present (lock-free since the first version hung a level load; `nocopy` reads with Lock(READONLY) instead). Output
   `rips/<label>/gun.obj` in the game camera's frame. **Ripped guns are the game's models: they stay in the game folder,
   never in a repo.**
+
+## 2026-12-17 (`/pd`, Build PC): AMMO AND "RELOAD" ARE SCRIPT OBJECTS; THE COMPILED SCRIPTS CAN BE READ (static)
+
+- `dev-archive/recon/nut_dis.py` lists a compiled script (`.nut`, Squirrel 2.2 stream) as steps with names. This
+  build's file format: 16-bit object type tags (1 int, 2 float, 4 string), one byte each for a function's
+  "generator" and "variable arguments" `[inferred-static 2026-12-17]`.
+- Ammo: `PC.qm_Stats.qm_Tab[weapon.qm_Template.AmmoType]`, a float (`EP1` for the W1 / CLN gun); one
+  `SubFrom(AmmoType, EP_cost)` per shot. No C++ field `[inferred-static 2026-12-17]`.
+- The game's "reload" is the pause between shots: `weapon.qm_Reloading` holds the time (root `CurrentTime`) from
+  which the gun may fire again; `qm_ReloadTime` the pause. Writing a later time there would make the game refuse
+  shots by itself (not done).
+- Runtime float objects: type `0x00050002` `[inferred-static 2026-12-17]`.
+- The game has a sprint (duration, cooldown) and no dash; sprint blur switch: `g_disable_sprint_effects`.
+- The add-on reads the ammo chain in `hr_weapon.c` and gates fire with its own magazine (`hr_mag.c`). Detail:
+  `modding-notes/2026-12-17-pd-the-ammo-counter-found-and-the-magazine-built.md`.
