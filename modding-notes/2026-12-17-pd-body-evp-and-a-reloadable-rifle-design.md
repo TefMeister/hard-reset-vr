@@ -116,3 +116,18 @@ This is the first game where every joint is ours, so nothing has to be found in 
 4. [FLAT/simulator] one run: counter read live, fire gate overshoot, parts move, LG rule.
 5. [PD, OPUS] `hr_evp.c`; body maths into the build with the box figure; depth for our draws.
 6. [VR USER] Tefa wears it.
+
+## Tefa's answers, the same day (they replace the guesses above)
+
+Tefa: *"wheel like the darkness ... the wheel for hard reset - B long press, 0.25 sec, same for Ashes when the time
+comes, same for resident evil games, and the darkness. i do want to put dash in all of the games, activated with right
+thumbstick press. 14 40 + 1 in the chamber, needs rackiing only when depleted - also something that all games need."*
+
+- **Switching guns (HR-018):** a weapon wheel like The Darkness's, opened by holding B 0.25 s. A short B press is the
+  reload (HR-013). So B is timed: released before 0.25 s with both hands on = reload; held past it = wheel, no reload.
+- **The magazine (HR-010, HR-020):** 40 + 1 in the chamber. State = rounds in the magazine + chambered yes/no. A
+  reload with a round chambered gives 40 + 1 and ends without a rack; a reload after running dry gives 40, ends with
+  the rack (the chambering takes one from the magazine: 39 + 1). The rack is part of our automatic animation: this
+  game has no manual reload (my reading of the two rules together).
+- **Dash (HR-019):** on a right thumbstick press. Today that press is the way arrow (R): it needs a new home. Whether
+  the 2012 game has a dash of its own is not checked.
