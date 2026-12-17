@@ -553,3 +553,18 @@ blend into the back of each gun.
 - The game has a sprint (duration, cooldown) and no dash; sprint blur switch: `g_disable_sprint_effects`.
 - The add-on reads the ammo chain in `hr_weapon.c` and gates fire with its own magazine (`hr_mag.c`). Detail:
   `modding-notes/2026-12-17-pd-the-ammo-counter-found-and-the-magazine-built.md`.
+
+## 2026-12-17 second (`/pd`, Build PC, Opus): NO USE KEY; GUN AND MODE KEYS; PARTS THROUGH BORROWED BONE SLOTS (static)
+
+- **No use key** `[inferred-static 2026-12-17]`: the binding list has none; `user.nut PCFire(1)` = `SetUse(true)` and,
+  with `qm_User.qm_Usable != -1`, no shot. `HandleUseAction` (every update) picks the nearest usable thing a trace from
+  the camera reaches (1.5-unit search) into `qm_Usable` (-1 = none). The add-on reads it (`weapon_usable()`).
+- **Switching** `[inferred-static 2026-12-17]`: Q / E = `select_weapon 1 / 2` (CLN / NRG), 1..5 = `weapon_mode 1..5`
+  of the gun in hand; a mode asked for too soon after a change is queued (`qm_QueueSelectWeaponMode`).
+- **Speed**: `SetPlayerSpeed` multiplies `qm_PlayerSpeed` entries into the engine's `PC.SetSpeed`; `SetSpeed` and
+  `SetVelocity` are engine names in the exe (a dash route, not followed yet).
+- **Parts that move** (HRG3): our draw borrows bone slots of the palette (VS c28 + 3 x slot, 76 bones) and puts the
+  game's values back right after; the PURE device means the add-on keeps its own copy of the constants as sent.
+- **Inbox 2026-11-28 folded**: a Virtual Desktop 32-bit runtime crash ended Tefa's first Meshy-gun look (not ours,
+  n=1); Camera Jitter: the camera trails the head by one frame (85% of pictures carry the pose from before last), on
+  the board. Detail: `modding-notes/2026-12-17-pd-moving-parts-free-left-hand-and-the-wheel.md`.

@@ -6,7 +6,7 @@ Done together in live Blender (MCP for Blender), Tefa watching and placing the j
 
 1. **Rigid pieces** (each finger cut into 3 at Tefa's 15 joint spots, a bone per piece, lids on the cuts, rounded
    knuckle fillers): open ends and filler balls showed at every bend. **Tefa rejected it** ("it needs a different
-   approach") `[verified by eye 2026-11-27]`.
+   approach") `[reported 2026-11-27, Tefa]`.
 2. **Skinning** (one uncut glove, the same 16 bones, the surface stretches across each joint): smooth from a
    distance, but Tefa's close-ups found torn flaps, shards through the skin and a crumpled thumb web.
 
