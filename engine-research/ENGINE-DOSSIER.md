@@ -589,3 +589,7 @@ blend into the back of each gun.
   come from one thread, the camera from another, and a log with no lag gets 0.32 to 1.00 `[verified-numerically
   2026-12-23]` (F-520). HR-021 was opened on that verdict.
 - Detail and the run: `modding-notes/2026-12-23-pd-the-head-pose-and-the-picture-both-came-late.md`.
+- **The game can shove the player** (static, for the dash, HR-019): `agent.ApplyForce(CForceInfo(1, x, y, 0), true,
+  ignoreCurrentSpeed)`; 250 is what a boss throws you off with. Native: `CBehaviorCreature` virtual `+0x84`, thunk
+  `0x515d40`. `SetMovementSpeed` is on the same class; `SetVelocity` is for loose objects only `[inferred-static
+  2026-12-23]`. `modding-notes/2026-12-23-pd-the-dash-push-found.md`.
