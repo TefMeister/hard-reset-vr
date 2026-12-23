@@ -5,13 +5,22 @@
 **0.1.0 (2026-10-10): the first build plays in a real headset** — the game in 3D with head tracking, switching on by
 itself. ⚠️ Unfinished: VR can cause severe motion sickness and discomfort. Download from [Releases](https://github.com/TefMeister/hard-reset-vr/releases).
 
+## Where it stands (2026-12-23)
+
+- **Newer than the download, seen in the headset or on the pretend one:** gloves whose fingers follow the grip and the
+  trigger, and a rifle and a shotgun of our own in place of the game's one morphing gun.
+- **Built, not tried in the game yet:** a magazine with a reload, a weapon wheel, the left hand free for switches, and
+  less delay between your head and the picture.
+
+## Folders
+
 | Folder | What lives here |
 | --- | --- |
 | [`dev-archive/`](dev-archive/) | The live mod source, tools, and recon evidence. |
 | [`engine-research/`](engine-research/) | The engine dossier: distilled truth about this game's engine, dead ends included. |
 | [`mod/`](mod/) | Release notes, player readmes and file lists. The downloads are the [Releases](https://github.com/TefMeister/hard-reset-vr/releases). |
 
-The other folders (`mod/` for releases, `modding-notes/` for the dated ledger, `external-research/` for curated public research) are added when there is something to put in them.
+The other folders (`modding-notes/` for the dated ledger, `external-research/` for curated public research) are added when there is something to put in them.
 
 Knowledge shared across every project lives in
 [flat-to-vr-cross-engine-research](https://github.com/TefMeister/flat-to-vr-cross-engine-research)
