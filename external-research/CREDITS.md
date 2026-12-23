@@ -38,3 +38,7 @@ are not, or you are a rights holder who wants something corrected or removed, op
 - **Unity Technologies**, manual pages on Single-Pass (double-wide) and Single-Pass Instanced stereo: https://docs.unity3d.com/2019.1/Documentation/Manual/SinglePassStereoRendering.html
 - **doitsujin** and the DXVK contributors (releases v3.2 / v3.2.1, `dxvk.conf`, PR #6099), and **Djabx**, **dwunsch47**, **GuillaumeQuenneville**, **marco-kretz**, **friesencr**, **mati865** (issue #6067, the RTX 50 descriptor-heap hangs): https://github.com/doitsujin/dxvk · https://github.com/doitsujin/dxvk/issues/6067
 - **effcol** and the **Stereopticon-Org** contributors, wiz3D (the repository's new home; README Hard Reset row): https://github.com/Stereopticon-Org/wiz3D
+
+## Sources (2026-12-23)
+
+- **Dimobox** (Dimobox-official), Dimobox HR Recompilated: release pages, Russian manual, settings file and shader comments, read online: https://github.com/Dimobox-official/Dimobox-HR-recompilated
