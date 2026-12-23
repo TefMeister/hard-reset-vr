@@ -7,6 +7,10 @@ itself. ⚠️ Unfinished: VR can cause severe motion sickness and discomfort. D
 
 ## Where it stands (2026-12-23)
 
+<!-- where it stands: copied by Lanes from the front page's row; change the row, not this line -->
+**Newest (2026-12-23):** Tefa's own gloves are in (fingers follow grip and trigger), and our Meshy rifle and shotgun replace the morphing gun; first look in the real headset done. A magazine with a reload, a weapon wheel, a free left hand for switches and a shorter delay between head and picture are built, not yet tried in the game.
+<!-- /where it stands -->
+
 - **Newer than the download, seen in the headset or on the pretend one:** gloves whose fingers follow the grip and the
   trigger, and a rifle and a shotgun of our own in place of the game's one morphing gun.
 - **Built, not tried in the game yet:** a magazine with a reload, a weapon wheel, the left hand free for switches, and
