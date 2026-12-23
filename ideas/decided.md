@@ -6,3 +6,5 @@
 - 2026-10-18 dropped `all-games--a-launcher-to-switch-gameplay-features-on-or-off-before-playing` - A launcher to switch gameplay features on or off before playing
 - 2026-10-18 dropped `all-games--bullet-casings-stay-on-the-floor-until-the-level-ends` - Bullet casings stay on the floor until the level ends
 - 2026-11-28 chosen `hard-reset--our-own-guns-five-bullet-guns-five-energy-guns-and-melee` - Our own guns: five bullet guns, five energy guns, and melee
+- 2026-12-23 dropped `all-games--left-and-right-handed-profiles` - Left- and right-handed profiles
+- 2026-12-23 chosen `all-games--vr-comfort-options` - VR comfort options
