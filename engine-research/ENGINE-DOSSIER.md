@@ -28,9 +28,18 @@
 - Injection vector that works (proxy DLL name / injector / framework): not yet tested.
 
 ## 5. Threading & frame structure
-- Immediate context only, or deferred contexts + command lists?:
-- Which thread(s) do what; render-thread name(s):
-- One-frame walkthrough (record → replay → present):
+- Immediate context only, or deferred contexts + command lists?: D3D9, one device; no command lists.
+- Which thread(s) do what; render-thread name(s): ⭐ a game thread and, with `r_render_thread` (variable `0xdd12a8`) on, a
+  drawing thread made in `0x979180`, loop `0x979120` (waits for event `[0xdcca68]`, draws with `0x978ec0`, sets
+  `[0xdcca6c]`). It is on in our logs. Two frames in memory: block `0xdcbec0 + 0x560 * [0xdcca58]` is the one being
+  drawn `[inferred-static 2026-12-23]`.
+- One-frame walkthrough: game thread builds the camera into the other frame -> end of frame `0x97c2b0`: waits for the
+  drawing thread (`0x97c346`) -> swaps the frames (`0x9717a0`) -> wakes it (`0x97c426`) -> the drawing thread copies the
+  camera out at one place, `0x979060 call 0x973700` (no arguments, nothing in registers), then `0x96af70` draws both
+  eyes. Without the drawing thread `0x978ec0` is called straight from `0x97c49a` `[inferred-static 2026-12-23]`.
+  Inside the block: view `+0x00`; projection eye 0 / eye 1 / mono `+0x40 / +0x80 / +0xc0`; view-projection
+  `+0x100 / +0x140 / +0x180`; near, far, fov `+0x1c4, +0x1c8, +0x1cc`; stereo flag `+0x274`, separation and convergence
+  `+0x278, +0x27c`. `0x973700` works out every inverse and the lighting eye from those by itself.
 
 ## 6. Camera & projection delivery (the crucial section)
 - How the world transform reaches the GPU (shared VP buffer / per-draw MVP /
@@ -568,3 +577,15 @@ blend into the back of each gun.
 - **Inbox 2026-11-28 folded**: a Virtual Desktop 32-bit runtime crash ended Tefa's first Meshy-gun look (not ours,
   n=1); Camera Jitter: the camera trails the head by one frame (85% of pictures carry the pose from before last), on
   the board. Detail: `modding-notes/2026-12-17-pd-moving-parts-free-left-hand-and-the-wheel.md`.
+
+## 2026-12-23 (`/pd`, Build PC, Opus): WHERE THE HEAD POSE AND THE PICTURE GET OLD (static; fixes built, not run)
+
+- The camera is built before the game thread waits for the last picture, so the pose in it ages by that wait. The last
+  moment to change it for both eyes is the call at `0x979060` (section 5) `[inferred-static 2026-12-23]`.
+  `head_on_frame_start` (first eye change) is already too late: the camera has been copied out by then.
+- Our non-waiting readback handed every picture over one Present late by design; `rb_poll` now looks between Presents
+  `[measured 2026-12-23]` in a test program, not in the game.
+- ⚠️ Camera Jitter's "pose from before last" share says nothing about this game: the pose read and the picture-out line
+  come from one thread, the camera from another, and a log with no lag gets 0.32 to 1.00 `[verified-numerically
+  2026-12-23]` (F-520). HR-021 was opened on that verdict.
+- Detail and the run: `modding-notes/2026-12-23-pd-the-head-pose-and-the-picture-both-came-late.md`.
