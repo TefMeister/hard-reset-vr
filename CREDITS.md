@@ -18,6 +18,7 @@ part of this repository**; only code, notes, and tools we wrote ourselves.
 | Source / Work | Creator(s) | Link |
 |---|---|---|
 | wiz3D: listed Hard Reset as a 3D Vision Direct Mode game that draws both eyes itself, which pointed us at the game's own eye loop | effcol and the wiz3D contributors | https://github.com/effcol/wiz3D |
+| Forge2: the workshop and painter our rebuilt rocket launcher was made with (used on our PC with permission; nothing of it is in this repo) | presidentkoopa | https://github.com/presidentkoopa |
 | OpenXR loader (`openxr_loader.dll`, shipped in the release zip under the Apache License 2.0) | The Khronos Group | https://github.com/KhronosGroup/OpenXR-SDK |
 
 Development on this project is AI-assisted: much of the research, code, and
