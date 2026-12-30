@@ -13,8 +13,8 @@ from forge2 import smooth                                                       
 
 COATS = {                   # linear colour, shine, sharpness, what shows where worn, how easily, mottle
     "rl_green": ((.0118, .0168, .0152), .36, .50, (.085, .092, .088), .60, .20),
-    "rl_lens": ((.30, .018, .004), .30, .86, (.30, .02, .005), .02, .05),
     "rl_dark": ((.0066, .0082, .0080), .38, .50, (.075, .080, .078), .65, .22),
+    "rl_lens": ((.30, .018, .004), .30, .86, (.30, .02, .005), .02, .05),
 }
 smooth.MATS.update(COATS)
 G, D = "rl_green", "rl_dark"
@@ -159,20 +159,27 @@ class Rig(smooth.Shop):
 
     # ---- stencils: thin white solids standing a hair off the paint
     def words(self, part, s, at, side, wide, high, deep=.05, mat="white"):
-        """Letters on the gun's side (side -1 right, 1 left), reading the right way from there; the middle at (x, y, z)."""
-        cu = self.bpy.data.curves.new("t", "FONT")
-        cu.font, cu.body, cu.size, cu.extrude, cu.align_x, cu.align_y, cu.resolution_u, cu.offset = self.font, s, 1.0, .5, "CENTER", "CENTER", 2, .018
-        ob = self.bpy.data.objects.new("t", cu)
-        self.sc.collection.objects.link(ob)
-        me = self.bpy.data.meshes.new_from_object(ob.evaluated_get(self.bpy.context.evaluated_depsgraph_get()))
-        self.bpy.data.objects.remove(ob)
-        v = np.empty(len(me.vertices) * 3, np.float32)
-        me.vertices.foreach_get("co", v)
-        v = v.reshape(-1, 3)
-        lo, hi = v.min(0), v.max(0)
-        v = (v - (lo + hi) / 2) / (hi - lo)
-        w = np.array(at, float) + np.c_[v[:, 0] * wide * -side, v[:, 2] * 2 * deep * side, v[:, 1] * high]
-        return self.add(part, mat, self._mesh(w, [list(p.vertices) for p in me.polygons]), 0)
+        """Letters on the gun's side (side -1 right, 1 left), reading the right way from there; the middle at (x, y, z). Their box is
+        stretched to wide x high, whatever the font thinks a letter's size is."""
+        import bmesh
+        letters = self.bpy.data.curves.new("words " + s, "FONT")
+        letters.body, letters.font = s, self.font
+        letters.extrude, letters.resolution_u, letters.offset = .5, 2, .018
+        holder = self.bpy.data.objects.new(letters.name, letters)
+        bm = bmesh.new()
+        bm.from_mesh(holder.to_mesh())
+        box = [(min(q), max(q)) for q in zip(*(v.co for v in bm.verts))]
+        spot = lambda co: [(c - (lo + hi) / 2) / (hi - lo) for c, (lo, hi) in zip(co, box)]
+        points = []
+        for v in bm.verts:
+            u, h, out = spot(v.co)
+            points.append((at[0] - side * u * wide, at[1] + side * out * 2 * deep, at[2] + h * high))
+        faces = [[v.index for v in f.verts] for f in bm.faces]
+        bm.free()
+        holder.to_mesh_clear()
+        self.bpy.data.objects.remove(holder)
+        self.bpy.data.curves.remove(letters)
+        return self.add(part, mat, self._mesh(points, faces), 0)
 
     def mark(self, part, pts, y, side, deep=.05, mat="white"):
         return self.side(part, mat, pts, y - deep, y + deep, edge=0)

@@ -20,8 +20,11 @@ finalized rocket launcher on it first"* (the latest Meshy weapons with moving pa
 - ⚠️ 180,000 triangles is a master. The guns drawn in the game so far had about 16,000: a slimmed copy is needed before it goes in.
 
 ## What the next one needs to know
-- Forge2's measuring averages material numbers where two materials meet, and the number in between is another material (`lamp`, `glow`): lit
-  dots along the seams. `rl77_paint.py` gives such a dot the nearest real material (35,000 to 60,000 dots a group at 2048).
+- Forge2's measuring averages material numbers where two materials meet, and the number in between is another material (`lamp`, `glow`, white): lit
+  dots or white specks along the seams. `rl77_paint.py` gives a dot with fewer than 3 like neighbours the nearest real material (38,000 to 81,000
+  dots a group at 2048).
+- A turned ring whose ends are not on the middle line gets a flat lid at both ends (it hid the lens): cut the hole instead.
+- The painter only paints materials it knows; a new one comes out black. The red glass is put on after painting.
 - The first Blender run after a driver or Blender change warms the graphics card up for about 3 minutes, once; after that a group takes 10 to 40 s.
 - `render.filepath` must be a full path: a relative one lands at the root of C:.
 - A slanted plate needs the middle of ITS part to know which way is out (`slab(mid_z=)`), or it goes inside.
