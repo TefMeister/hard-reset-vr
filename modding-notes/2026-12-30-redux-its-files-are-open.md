@@ -9,6 +9,7 @@
 - **`pc_arch_scripts.bin` holds every rule three times:** `data/scripts/` (Squirrel **source text**), `data/scriptsbin/` and `data/scriptsbin64/`
   (compiled, going by the folder names; only the text was opened) `[measured 2026-12-30]`. `hr.x64.exe` names all three folders. Which one the shipped
   game runs, and whether it takes a changed or loose file, is **not tried**: that is the first run to make.
+  ✅ Tried the same day: the 64 bit game runs `scriptsbin64` and takes a changed number; see `2026-12-30-redux-takes-a-changed-rule.md`. A loose file is still untried.
 - **3,766 of the 2011 game's 3,922 rule files** have the same path in Redux (`scriptsbin` read as `scripts`) `[measured 2026-12-30]`; whether their
   contents match is not compared. What the 2011 notes say about the player, the guns and the ammo is a first guess here, to be checked name by name.
 - Seen in the text `[inferred-static 2026-12-30]`: the bullet gun uses the counter `EP1`, the energy gun `EP2`, 200 at most each; BOTH refill
