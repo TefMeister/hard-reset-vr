@@ -1,4 +1,4 @@
-"""python rl77_into_glb.py <Tefa's launcher.glb> <folder with the groups> <out.glb>
+"""python rl77_into_glb.py <Tefa's launcher.glb> <folder with the groups> <out.glb> [no-drum]
 Puts the rebuilt pieces into a copy of the launcher file. Every node, every place, every animation is copied number for number; only
 the shapes and pictures change. The amber lights, the rockets in flight and the laser pulse stay Meshy's own."""
 import json
@@ -16,8 +16,11 @@ NODES = {                       # part: (node, that node's place in the frame th
     "drum": {"drum": ("Upgrade_03_Volley_Drum", (0, 0, 0), 0), "cradle": ("Drum_Cradle_Inboard_Post", (0, 9.2, 5.6), 100)},
     "handle": {"handle": ("Upgrade_02_Rack_Hinge", (0, 0, 0), 0), "axle_a": ("Handle_Cosmetic_Axle", (0, 0, 0), 100),
                "axle_b": ("Handle_Cosmetic_Axle.001", (0, 0, 0), 200), "track": ("Handle_Track_Plate", (0, 0, 0), 300)},
+    "muzzle": {"single": ("Muzzle_Single", (46, 0, 10), 0), "volley": ("Muzzle_Volley", (46, 0, 10), 100)},
     "desig": {"desig": ("Upgrade_01_Guidance_Designator", (0, 0, 0), 0), "shoe": ("Designator_Mounting_Shoe", (0, 0, 0), 100)},
 }
+NEW = ("Trigger", "Muzzle_Single", "Muzzle_Volley")             # nodes Tefa's file does not have; they hang on Recoil_Root
+OFF = [1e-4] * 3                                                # not shown: made tiny, the way the file hides its own rockets
 KEEP = ("Amber_", "Window_", "Payload_", "Pulse_")              # these meshes stay as they are
 
 
@@ -29,6 +32,7 @@ def spin(q):
 
 def main():
     src, folder, out = sys.argv[1:4]
+    drum = "no-drum" not in sys.argv[4:]
     with open(src, "rb") as f:
         f.read(12)
         d = json.loads(f.read(struct.unpack("<II", f.read(8))[0]))
@@ -94,11 +98,13 @@ def main():
             p["material"] = keptm[k]
         meshes.append(m)
         n["mesh"] = len(meshes) - 1
-    # ---- the trigger gets a node of its own
-    place = NODES["chassis"]["trigger"][1]
-    new["nodes"].append({"name": "Trigger", "translation": [place[0] / 100, place[2] / 100, -place[1] / 100]})
-    byname["Recoil_Root"]["children"].append(len(new["nodes"]) - 1)
-    byname["Trigger"] = new["nodes"][-1]
+    # ---- pieces that get a node of their own
+    for group in NODES.values():
+        for name, place, _ in group.values():
+            if name in NEW:
+                new["nodes"].append({"name": name, "translation": [place[0] / 100, place[2] / 100, -place[1] / 100]})
+                byname["Recoil_Root"]["children"].append(len(new["nodes"]) - 1)
+                byname[name] = new["nodes"][-1]
     # ---- what is new
     total = 0
     for group, parts in NODES.items():
@@ -124,6 +130,10 @@ def main():
                 "TEXCOORD_0": array(z[part + "_uv"].astype("<f4"), "VEC2", 34962)}, "indices": array(t.ravel(), "SCALAR", 34963), "material": len(mats) - 1}]})
             n["mesh"] = len(meshes) - 1
             print("  %-8s -> %-32s %6d triangles" % (part, node, len(t)))
+    # ---- the drum and the big mouth belong together; without the drum the gun has its single hole
+    byname["Muzzle_Single" if drum else "Muzzle_Volley"]["scale"] = OFF
+    if not drum:
+        byname["Mount_Upgrade_Drum"]["scale"] = OFF
     # ---- the movements
     new["animations"] = [dict(a, samplers=[dict(s, input=carry(s["input"]), output=carry(s["output"])) for s in a["samplers"]]) for a in d.get("animations", [])]
     new.update(meshes=meshes, materials=mats, images=images, textures=textures, accessors=accs, bufferViews=views)

@@ -30,3 +30,15 @@ finalized rocket launcher on it first"* (the latest Meshy weapons with moving pa
 - A slanted plate needs the middle of ITS part to know which way is out (`slab(mid_z=)`), or it goes inside.
 - Same way for the rest: the other Meshy weapons are the same kind of job. The two spiders (59,920 and 73,610 triangles, many leg pieces) are
   hard-surface too, but a leg is built once and used for all of them. `[hypothesis]`
+
+## Second round, the same day: the game's brown, and two mouths `[measured 2026-12-30, pictures and files; not in the game]`
+Tefa: *"colour, yes, to the brownish colour of the original ballistic gun from vanilla game, and the muzzle to look like rockets fly out of there. a
+single hole without the attachement that lets me fire 4 rockets in one go, a big hole muzzle with the round attachement at the bottom"*.
+- **Colour, measured off the game's own gun** (its brown plates, sRGB): middle 82 63 57, darkest tenth 45 35 33, lightest tenth 129 97 90; its steel
+  49 51 49. One even brown looked pink and clean beside it. What it is: two browns in patches with soot smudged over, on metal that keeps its colour
+  where it shines (`copper()` in `rl77_paint.py`). In the same studio, middle: the game's 99 75 70 / 86 65 60, ours 81 63 58 / 85 65 59.
+- **Two mouths**, each with its own bore on its own node: `Muzzle_Single` and `Muzzle_Volley`, both on `Recoil_Root`. Two files: the drum brings
+  the big one; `-no-drum` hides the drum and shows the single hole. The game will show one or the other. All 8 movements PASS in both.
+- Anything you look into needs `tube()`, a turned piece cut by a turned piece; `lathe` closes its ends.
+- 198,234 triangles. Still a master; the light copy for the game is the next thing the tool has to learn.
+- The memory of the PC ran out while the body was painted at 4096 (6.4 GB at the peak) beside a 17 GB picture job: `room.py` waits for room now.

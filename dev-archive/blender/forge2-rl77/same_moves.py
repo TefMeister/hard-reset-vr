@@ -27,6 +27,8 @@ for i, n in enumerate(a["nodes"]):
     m = where(b["nodes"][i])
     if n["name"] == "Recoil_Root":
         m = dict(m, children=[c for c in m["children"] if c < len(a["nodes"])])
+    if n["name"] == "Mount_Upgrade_Drum" and m.pop("scale", None):
+        print("the drum is hidden in this one")
     if where(n) != m or ("mesh" in n) != ("mesh" in b["nodes"][i] or n["name"].split(".")[0] in BUILT_IN):
         bad += 1
         print("NODE differs:", n["name"])

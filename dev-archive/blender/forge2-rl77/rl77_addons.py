@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import rl77_muzzles
 from rl77_shop import D, G, octa, rect
 
 APART = 100.0                                                   # pieces of one group stand this far from each other while they are painted
@@ -65,7 +66,7 @@ def magazine(s):
     for y in (-2.7, 1.6):
         s.cube(P, "steel", (-5.6, 5.6), (y - .35, y + .35), (10.3, 11.3), .14)
     s.cube(P, "ink", (-5.4, 5.4), (-2.6, 1.5), (10.4, 10.56), 0)
-    s.turned(P, "rl_green", [(-4.8, 0), (-4.8, 1.0), (-4.4, 1.15), (2.4, 1.15), (2.4, 0)], (0, -.55, 10.35), n=24)
+    s.turned(P, "rl_brown", [(-4.8, 0), (-4.8, 1.0), (-4.4, 1.15), (2.4, 1.15), (2.4, 0)], (0, -.55, 10.35), n=24)
     s.turned(P, "steel", [(2.3, 0), (2.3, 1.18), (2.8, 1.18), (3.9, .85), (4.8, .35), (5.0, 0)], (0, -.55, 10.35), n=24)
 
 
@@ -282,6 +283,7 @@ GROUPS = {
     "handle": [("handle", "Upgrade_02_Rack_Hinge", (0, 0, 0), handle), ("axle_a", "Handle_Cosmetic_Axle", (0, 0, 0), lambda s: axle(s, "axle_a")),
                ("axle_b", "Handle_Cosmetic_Axle.001", (0, 0, 0), lambda s: axle(s, "axle_b")), ("track", "Handle_Track_Plate", (0, 0, 0), track)],
     "desig": [("desig", "Upgrade_01_Guidance_Designator", (0, 0, 0), designator), ("shoe", "Designator_Mounting_Shoe", (0, 0, 0), shoe)],
+    "muzzle": rl77_muzzles.GROUP,
 }
 
 

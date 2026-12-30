@@ -35,8 +35,18 @@ for o in bpy.data.objects:
     if any(o.name.startswith(h) for h in hide if h):
         for c in [o, *o.children_recursive]:
             c.hide_render = True
+if os.environ.get("STUDIO_FIT"):                                # another model, any size: brought to this launcher's length and middle
+    pts = [o.matrix_world @ Vector(c) for o in bpy.data.objects if o.type == "MESH" for c in o.bound_box]
+    lo, hi = (Vector(f(p[i] for p in pts) for i in range(3)) for f in (min, max))
+    k = 1 / max(hi - lo)
+    root = bpy.data.objects.new("fit", None)
+    sc.collection.objects.link(root)
+    for o in [o for o in bpy.data.objects if o.parent is None and o is not root]:
+        o.parent = root
+    turn = Matrix.Rotation(math.radians(float(os.environ["STUDIO_FIT"])), 4, "Z")
+    root.matrix_world = Matrix.Translation((0, 0, .03)) @ turn @ Matrix.Scale(k, 4) @ Matrix.Translation(-(lo + hi) / 2)
 VIEW = {"hero": ((.62, -1, .42), (0, 0, .03), 1.12), "back": ((-.75, 1, .45), (0, 0, .03), 1.12), "left": ((.5, 1, .22), (0, 0, .03), 1.12),
-        "top": ((-.25, -.45, 1), (0, 0, .03), 1.12), "muzzle": ((1, -.42, .12), (.40, 0, .10), .42), "rear": ((-.6, -1, .3), (-.30, 0, .03), .52),
+        "top": ((-.25, -.45, 1), (0, 0, .03), 1.12), "muzzle": ((1, -.42, .12), (.40, 0, .10), .42), "front": ((1, -.16, .07), (.50, 0, .10), .36), "side": ((.02, -1, .04), (.0, 0, .04), 1.12), "rear": ((-.6, -1, .3), (-.30, 0, .03), .52),
         "mag": ((.45, -1, .1), (-.03, 0, -.06), .46), "handle": ((.35, 1, .3), (.17, .1, .06), .46), "desig": ((.55, -1, .4), (.13, 0, .2), .56)}
 w = bpy.data.worlds.new("w")
 sc.world = w

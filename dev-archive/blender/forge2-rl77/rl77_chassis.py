@@ -132,7 +132,7 @@ def middle(s):
 
 
 def barrel(s):
-    s.across(P, G, BARREL, 5.3, 39.6, edge=.32)
+    s.cut(s.across(P, G, BARREL, 5.3, 39.6, edge=.32), s.tool(s.turned, [(14, 4.6), (41, 4.6)], (0, 0, 10.0), n=40))
     s.weld(P, BARREL, 5.35, .21, .4)
     s.weld(P, BARREL, 39.0, .3, .5)
     s.cube(P, G, (6.4, 31.6), (-5.9, 5.9), (15.0, 15.38), .12)
@@ -172,32 +172,20 @@ def barrel(s):
 
 
 def muzzle(s):
+    """The collar at the front. What bolts on to it is one of the two mouths (rl77_muzzles.py)."""
+    first = len(s.items)
     outer = octa(10.0, 3.2, 17.7, (4.7, 4.1), (4.6, 4.1))
-    s.loft(P, G, [(39.2, octa(9.3, 4.4, 16.0, (3.6, 3.4), (3.6, 3.0))), (40.7, outer), (45.3, outer), (46.0, octa(9.3, 3.8, 17.1, (4.4, 3.8), (4.3, 3.8)))], .3)
-    ring = s.across(P, G, octa(8.5, 4.2, 16.8, (3.9, 3.5), (3.9, 3.5)), 45.7, 49.3, edge=.3)
-    hole = octa(6.5, 5.5, 15.4, (2.7, 2.7), (2.7, 2.7))
-    s.cut(ring, s.tool(s.across, hole, 46.5, 52))
-    s.across(P, "ink", octa(6.55, 5.45, 15.45, (2.7, 2.7), (2.7, 2.7)), 46.4, 46.65, edge=0)
-    lip = s.across(P, D, octa(7.5, 4.9, 16.1, (3.2, 3.0), (3.2, 3.0)), 49.0, 49.65, edge=.14)
-    s.cut(lip, s.tool(s.across, hole, 45, 52))
-    # the six armoured fingers over the mouth, and the boss they meet on
-    s.turned(P, D, [(46.5, 1.7), (48.7, 1.7), (49.5, 1.1), (49.9, .5), (49.9, 0)], (0, 0, 10.6), n=8, edge=.1)
-    s.bar(P, D, (-3.7, 14.6), (3.7, 14.6), 1.35, 46.5, 49.4, .16)
+    collar = s.loft(P, G, [(39.2, octa(9.3, 4.4, 16.0, (3.6, 3.4), (3.6, 3.0))), (40.7, outer), (45.3, outer), (46.0, octa(9.3, 3.8, 17.1, (4.4, 3.8), (4.3, 3.8)))], .3)
     for q in (-1, 1):
-        s.bar(P, D, (q * 2.7, 14.3), (q * .7, 11.3), 1.0, 46.5, 49.2, .14)
-        s.bar(P, D, (q * 6.7, 11.2), (q * 1.0, 10.3), 1.3, 46.5, 49.3, .16)
-        s.bar(P, D, (q * 2.8, 6.4), (q * .6, 9.7), 1.05, 46.5, 49.2, .14)
-        s.cube(P, D, (46.5, 49.5), (q * 1.7, q * 3.9), (5.4, 7.1), .18)
-        s.cube(P, D, (46.5, 49.5), (q * 5.0, q * 6.7), (10.0, 12.3), .18)
         s.cube(P, G, (41.2, 44.9), (q * 9.9, q * 10.3), (7.9, 13.1), .16)
         for z in (8.7, 12.3):
             s.bolt(P, (43.05, q * 10.3, z), (0, q, 0), .45, .22)
         s.slab(P, G, (q * 10, 13.6), (q * 5.4, 17.7), 41.2, 44.9, 0, .3, .5, .12)
         s.slab(P, G, (q * 10, 7.3), (q * 5.3, 3.2), 41.2, 44.9, 0, .3, .5, .12)
         s.cube(P, D, (40.9, 44.9), (q * 2.6, q * 4.5), (17.5, 18.2), .16)
-        for y, z in ((7.95, 8.9), (7.95, 12.1), (5.7, 15.0), (5.7, 6.0)):
-            s.bolt(P, (49.28, q * y, z), (1, 0, 0), .36, .2, seed=False)
     s.cube(P, G, (41.2, 44.9), (-4.6, 4.6), (2.9, 3.4), .12)
+    s.place(first, (0, 0, -.45))                                # its middle on the bore's
+    s.cut(collar, s.tool(s.turned, [(38, 6.2), (47, 6.2)], (0, 0, 10.0), n=40))
 
 
 def front(s):

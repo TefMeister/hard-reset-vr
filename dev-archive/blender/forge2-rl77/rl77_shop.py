@@ -12,12 +12,12 @@ from mathutils import Matrix                                                    
 from forge2 import smooth                                                           # noqa: E402
 
 COATS = {                   # linear colour, shine, sharpness, what shows where worn, how easily, mottle
-    "rl_green": ((.0118, .0168, .0152), .36, .50, (.085, .092, .088), .60, .20),
-    "rl_dark": ((.0066, .0082, .0080), .38, .50, (.075, .080, .078), .65, .22),
+    "rl_brown": ((.140, .083, .068), .34, .46, (.110, .108, .104), .60, .30),
+    "rl_dark": ((.050, .052, .050), .40, .50, (.110, .112, .110), .60, .22),
     "rl_lens": ((.30, .018, .004), .30, .86, (.30, .02, .005), .02, .05),
 }
 smooth.MATS.update(COATS)
-G, D = "rl_green", "rl_dark"
+G, D = "rl_brown", "rl_dark"
 FONT = "C:/Windows/Fonts/bahnschrift.ttf"
 
 
@@ -97,6 +97,10 @@ class Rig(smooth.Shop):
     def turned(self, part, mat, prof, at=(0, 0, 0), axis=(1, 0, 0), n=32, edge=.08):
         return self.lathe(part, mat, prof, at, axis, n, edge)
 
+    def tube(self, part, mat, outer, inner, at, n=40, edge=.1):
+        """A turned piece with a turned hole, both [(along x, radius)]."""
+        return self.cut(self.turned(part, mat, outer, at, n=n, edge=edge), self.tool(self.turned, inner, at, n=n))
+
     def bolt(self, part, at, axis, r, deep=.32, seed=True):
         """A hexagon head on a washer, dished in the middle."""
         if seed:
@@ -135,7 +139,7 @@ class Rig(smooth.Shop):
         fs += [tuple(range(n))[::-1], tuple(range((len(P) - 1) * n, len(P) * n))]
         return self.add(part, mat, self._mesh(np.concatenate(rings), fs), 0)
 
-    def weld(self, part, outline, x, r=.3, pitch=.52, mat="rl_green"):
+    def weld(self, part, outline, x, r=.3, pitch=.52, mat="rl_brown"):
         """A bead of weld round a closed outline (y, z) at x: small lumps that lean on each other."""
         P = np.array(list(outline) + [outline[0]], float)
         run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
