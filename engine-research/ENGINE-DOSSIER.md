@@ -593,3 +593,8 @@ blend into the back of each gun.
   ignoreCurrentSpeed)`; 250 is what a boss throws you off with. Native: `CBehaviorCreature` virtual `+0x84`, thunk
   `0x515d40`. `SetMovementSpeed` is on the same class; `SetVelocity` is for loose objects only `[inferred-static
   2026-12-23]`. `modding-notes/2026-12-23-pd-the-dash-push-found.md`.
+
+**Model files, read straight from the archives** `[measured 2026-12-30, n=1 model]`: `.rhs` = 32-byte points (half-float
+position, tangent, binormal, normal, half-float texture spot, 4 weights, 4 bones), then 16-bit triangles, then 12 bytes; no
+header, no names. The matching `.hkx` (Havok 6.6, 32-bit) has the part names, counts, picture set and the bones' rest pose.
+Tools: `dev-archive/blender/robots/`; note `modding-notes/2026-12-30-the-games-model-files-can-be-read-small-robots-exported.md`.
