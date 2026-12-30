@@ -42,3 +42,5 @@ single hole without the attachement that lets me fire 4 rockets in one go, a big
 - Anything you look into needs `tube()`, a turned piece cut by a turned piece; `lathe` closes its ends.
 - 198,234 triangles. Still a master; the light copy for the game is the next thing the tool has to learn.
 - The memory of the PC ran out while the body was painted at 4096 (6.4 GB at the peak) beside a 17 GB picture job: `room.py` waits for room now.
+- Looked at in flight (`04_RapidFire_Four` at 0.37 s, `05_DrumVolley_4` at 1.25 s): one rocket leaves the single hole, four leave the big one, none
+  touches the rim. The rockets are still Meshy's own: 3 cm thick and plain, small beside a 9 cm hole.
