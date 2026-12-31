@@ -619,3 +619,11 @@ base 0x140000000. `[inferred-static 2026-12-31]` unless said.
 - **Another maker's VR mod for Redux** (folded from the inbox, /gr 2026-12-23) `[reported 2026-12-23]`: Dimobox, "Dimobox HR Recompilated", VR since 2026-12-17, Steam's
   64 bit Redux only; its second eye is rebuilt from the depth picture. Topic: `external-research/topics/2026-12-23-dimobox-another-hard-reset-redux-vr-mod.md`.
   Tefa 2026-12-23: "hard reset, we keep ours" (on the board).
+- **One eye or two (read later the same day)** `[inferred-static 2026-12-31]`: a game-side camera's two-eye mark (camera + 0x9BF) = `r_stereo_enable` not 0 (value 0x140D57510;
+  its variable 0x140D574A0) AND |convergence| above a small number (0x140D57484), set in 0x1401D3B80 with the separation (+ 0x9C0 = 0x140D573F4 x 0x140D57364) and the
+  convergence (+ 0x9C4). 0x1401D41C0 copies the camera into the frame's view record (0xA80 bytes, two of them taken in turn: table 0x141FEF710 = renderer + 0x127F250; mark at
+  + 0x7A8, the two numbers at + 0x7AC / + 0x7B0). 0x1401449F0: eye range = 0 .. 1 + mark, then 0x14013CE10 asks the driver; only a SUCCESSFUL answer can write the setting
+  back to off. No "full screen" and no "120" gate as in the 2011 game.
+- **Each eye's camera** `[inferred-static 2026-12-31]`: 0x14013A770 works out a set of matrices once a frame (object at renderer + 0x1280AE0; 0x40 bytes each; 0x1401468F0
+  picks one by view x 14 + eye from renderer + 0x1280C60). For each eye 0x140146000 builds the shared block (0x260 bytes at renderer + 0x1282500: its + 0xB0 gets -1 for the
+  first eye and +1 for the second when two eyes are on, the HUD's shift sign) and sends it with 0x14034F450. Which matrix is which: not read.

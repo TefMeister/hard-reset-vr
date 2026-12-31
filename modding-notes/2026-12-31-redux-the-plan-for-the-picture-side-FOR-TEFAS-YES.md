@@ -13,8 +13,8 @@ picture system. So the plan is the same road again, not a new one: about half of
 
 | | finding | how sure |
 | --- | --- | --- |
-| A | The frame routine (0x1401484D0) walks a range of eyes (renderer + 0x12820C8 .. + 0x12820CC). With more than one eye it tells the driver which eye is next before each (0x14014852E: the first eye is LEFT = 2, the second RIGHT = 1, by the driver's public numbering, taken from memory) and draws the scene once for each, with its own camera record (0xA80 bytes each, from renderer + 0x127F93A on) | `[inferred-static]` |
-| B | The range is set in two places only: 0x1401449F0 and 0x140148CC0 (the frame's set-up). The gates that decide one eye or two are in there; not read yet | `[inferred-static]` |
+| A | The frame routine (0x1401484D0) walks a range of eyes (renderer + 0x12820C8 .. + 0x12820CC). With more than one eye it tells the driver which eye is next before each (0x14014852E: the first eye is LEFT = 2, the second RIGHT = 1, by the driver's public numbering, taken from memory) and draws the scene once for each. For each eye the shared block of camera values is built anew (0x140146000: 0x260 bytes at renderer + 0x1282500, sent by 0x14034F450) from a set of matrices kept PER EYE (renderer + 0x1280AE0, 0x40 bytes each, picked by view x 14 + eye; worked out once a frame in 0x14013A770) | `[inferred-static]` |
+| B | **One eye or two is decided with no question to the driver at all**: a camera is marked two-eyed when `r_stereo_enable` is not 0 and the convergence number is not 0 (0x1401D3C76 .. 0x1401D3CA0); the mark travels with the camera into the frame (0x1401D47B2) and the eye range is 1 or 2 by it (0x1401449F0). Only AFTER that the driver is asked (0x14013CE10), and only an answer that SUCCEEDS can switch the setting back off; a driver that answers with an error, or no driver, leaves two eyes on. The same shape as the 2011 game's last gate, without its other two | `[inferred-static]` |
 | C | The driver's helper library is asked for by its bare name, `nvapi64.dll` (0x14075AFF9), and used through its one question-and-answer door (`nvapi_QueryInterface`). A file of that name in the game's folder is found first, as in 2011 | `[inferred-static]`, the 2011 game `[verified-live]` |
 | D | The game asks the driver "is two-eye mode active?" and switches it on or off (0x14013CE10); the settings `r_stereo_enable`, `r_stereo_separation`, `r_stereo_convergence`, `r_stereo_eye_separation` are all still there | `[inferred-static]` |
 | E | The shader sources ship in readable form (75 files, `data/shaders/` in `pc_arch_level2.bin`). ONE shared block of values, `GlobalCB` in slot b0, holds the camera for every shader: `mWorldToScreen`, `mCameraToScreen`, `mWorldToCamera`, `vHUDStereoParams`, `vCameraPosWS`, `vPosDecodingParams` and the fog. The HUD and the fonts are shifted per eye by `vHUDStereoParams` in the shader itself | `[measured: the files]` |
@@ -30,15 +30,17 @@ picture system. So the plan is the same road again, not a new one: about half of
 log. Proof: the game starts and plays as always, and the log lists which questions the game asked, in order. That list IS the map for step 2 (in 2011 it was).
 Risk: the game finds the real driver's file first. Then our file comes in another way (step 1b: a small starter that puts it in), decided only if needed.
 
-**Step 2. Two eyes, side by side in the window** `[FLAT]`. Read finding B's two routines first (no game): which answers and which settings open the eye range. Then our
-file answers them (2011: three gates, one of them "full screen at 120"; the same or others here). Proof: with `r_stereo_enable 1` the log shows LEFT, RIGHT, LEFT, RIGHT
+**Step 2. Two eyes, side by side in the window** `[FLAT]`. Finding B (read the same day) says the setting alone opens the eye range; our file only has to answer the
+"is it active" question with an error, as in 2011, so the game never switches it back off. A FIRST LOOK NEEDS NO FILE OF OURS: `r_stereo_enable "1"` in the settings
+file, one start: the frame time about doubles and the HUD sits shifted sideways = two eyes are being drawn (each over the other, in one window). Then the proof proper: with `r_stereo_enable 1` the log shows LEFT, RIGHT, LEFT, RIGHT
 every frame; a picture of the window shows the scene twice with a small shift, far things further apart than near ones.
 New against 2011: catching each eye's picture on Direct3D 11. Our file learns the game's picture device by standing in at finding F's two functions (the program's own
 list of names is changed in memory, nothing on disk), and at each "next eye" copies the finished picture into one of two pictures of our own.
 
 **Step 3. A headset's eyes instead of 3D-glasses eyes** `[VR CLAUDE]`, the pretend headset. The engine shifts the two eyes the 3D-glasses way (sideways on the screen);
-a headset needs each eye at its own place with its own lens shape. Two ways, to be chosen by reading finding A's camera record first (no game):
-(a) write each eye's camera into the engine's own per-eye record before it draws (clean: shadows, culling and the HUD follow by themselves), or
+a headset needs each eye at its own place with its own lens shape. Two ways; finding A says the first exists:
+(a) put each eye's camera into the engine's own per-eye matrices right after it has worked them out for the frame (after 0x14013A770, before the eye loop): clean,
+the shared block, the HUD shift and everything drawn follow by themselves. Which of the fourteen matrices of an eye is which is the reading that opens this step, or
 (b) as in 2011, rewrite the camera values on their way to the shaders (finding E: one block, slot b0, so one place instead of 2011's many).
 Proof: in the OpenXR Simulator both eyes line up at every distance (`validate_stereo`), and a head turn moves the picture the right way by the right amount.
 
@@ -80,7 +82,8 @@ everything else proven untouched, one command back to the original. The game's a
 
 ## What could stop it, said now
 
-- Finding B's gates may ask for something our pretend driver cannot give (in 2011 they could all be answered). Step 2's reading, with no game, says so before any build.
+- ~~Finding B's gates may ask for something our pretend driver cannot give.~~ Read the same day: there is no such gate (finding B). What is left to learn in step 2 is where
+  each eye's finished picture can be caught, since without the driver both eyes are drawn into the same picture one after the other.
 - Step 3 is the heart: if neither the engine's per-eye record nor the shared block gives a clean per-eye camera, the fallback is drawing each eye in its own frame
   (half the rate, the look we call eye lag): to be avoided, named so it is not reached for quietly.
 - The 3D HUD's "refraction" and the mirror effect have per-eye code of their own in the shaders (`vFogColorMirrorEnabled`: "3.0 left eye, 1.0 right eye"): likely
