@@ -598,3 +598,24 @@ blend into the back of each gun.
 position, tangent, binormal, normal, half-float texture spot, 4 weights, 4 bones), then 16-bit triangles, then 12 bytes; no
 header, no names. The matching `.hkx` (Havok 6.6, 32-bit) has the part names, counts, picture set and the bones' rest pose.
 Tools: `dev-archive/blender/robots/`; note `modding-notes/2026-12-30-the-games-model-files-can-be-read-small-robots-exported.md`.
+
+## 2026-12-31 (`/pd`, Build PC, Fable): REDUX: RULES GO IN AS TEXT; THE ENGINE'S OWN TWO-EYE LOOP IS STILL THERE ON DIRECT3D 11 (static; inbox folded)
+
+Notes: `modding-notes/2026-12-31-redux-new-rules-go-in-as-text.md`, `2026-12-31-redux-the-plan-for-the-picture-side-FOR-TEFAS-YES.md`. Nothing run. Addresses: `hr.x64.exe`,
+base 0x140000000. `[inferred-static 2026-12-31]` unless said.
+
+- **Scripts:** Squirrel 2.2.2 with 64 bit numbers (marks and lengths 8 bytes, floats 4, steps 8, Hard Reset's 16 bit type tag). `nut_dis.py --check` reads all 4,888
+  compiled files of `scriptsbin64` to the last byte `[verified-numerically]`. One loader, 0x14003C510: `fa fa` = compiled (reader 0x1400155D0, its only caller), else text,
+  compiled by the game. The game itself ships two TEXT files in its compiled folder (`main/common/const.nut`, `cppconst.nut`) `[measured]`.
+- **Settings:** `s_scripts_compiled_use` (value 0x140D5FC60) decides `SCRIPT_BINARY` and `SCRIPT_PATH` in 0x14042D8D0; also `s_scripts_dir`, `s_scripts_compiled_dir64`,
+  `s_scripts_compiled_file`, `s_custom_modes_dir` (`data/mods/` = the scripts' `MODS_PATH`); a start option `-autoexec:`. Settings files: lines `name "value"`.
+- **Picture:** imports `D3D11CreateDevice`, `CreateDXGIFactory1`, `XInputGetState/SetState` only. The frame routine 0x1401484D0 walks an eye range (renderer + 0x12820C8 ..
+  + 0x12820CC, set in 0x1401449F0 and 0x140148CC0), calls the driver's "next eye" (0x14076F790) before each when there are two, per-eye camera records of 0xA80 bytes from
+  renderer + 0x127F93A. "Is two-eye mode active" and on / off: 0x14013CE10. The driver library: bare name `nvapi64.dll` at 0x14075AFF9, through `nvapi_QueryInterface`.
+  `r_stereo_enable / _separation / _convergence / _eye_separation` are all present.
+- **Shaders:** sources ship (`data/shaders/`, 75 files, `pc_arch_level2.bin`). One shared block `GlobalCB`, slot b0: `mWorldToScreen`, `mCameraToScreen`, `mWorldToCamera`,
+  `vGlobalWind`, `vHUDStereoParams`, `vClipPlaneWS`, `vCameraPosWS`, `vViewportScaleOffset`, `vRenderTargetScale`, `vRenderTargetOffset`, `vPosDecodingParams`,
+  `vFogColorMirrorEnabled` (w: 3.0 left eye, 1.0 right eye), fog values `[measured: the files]`. HUD and fonts are shifted per eye in the shader (`animatix.hlsl`, `font.hlsl`).
+- **Another maker's VR mod for Redux** (folded from the inbox, /gr 2026-12-23) `[reported 2026-12-23]`: Dimobox, "Dimobox HR Recompilated", VR since 2026-12-17, Steam's
+  64 bit Redux only; its second eye is rebuilt from the depth picture. Topic: `external-research/topics/2026-12-23-dimobox-another-hard-reset-redux-vr-mod.md`.
+  Tefa 2026-12-23: "hard reset, we keep ours" (on the board).
