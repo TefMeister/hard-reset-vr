@@ -8,7 +8,7 @@ itself. ⚠️ Unfinished: VR can cause severe motion sickness and discomfort. D
 ## Where it stands (2026-12-23)
 
 <!-- where it stands: copied by Lanes from the front page's row; change the row, not this line -->
-**Newest (2026-12-30):** Tefa's own gloves are in (fingers follow grip and trigger), and our Meshy rifle and shotgun replace the morphing gun; first look in the real headset done. The work now moves over to the newer Hard Reset Redux, which accepted its first small change to the game's rules.
+**Newest (2026-12-31):** Tefa's own gloves are in (fingers follow grip and trigger), and our Meshy rifle and shotgun replace the morphing gun; first look in the real headset done. The work now moves over to the newer Hard Reset Redux, which accepted its first small change to the game's rules; going by a read of its program it also takes whole new rules as plain text, which one start of the game still has to show.
 <!-- /where it stands -->
 
 - **Newer than the download, seen in the headset or on the pretend one:** gloves whose fingers follow the grip and the
