@@ -20,3 +20,9 @@ hands stays the route. The HUD's animatix files being editable by others fits wh
 (`hud\hud3d.aix`, dossier 2026-10-17).
 
 **Next step it unlocks:** none; this records a searched negative so the next pass does not repeat it.
+
+## Outcome from the modding lane (2026-12-30, folded in 2027-01-02)
+
+The public finding stands: no PUBLIC tool was found. But "no tools anywhere" no longer holds: our own reader in
+`dev-archive/blender/robots/` opens the game's `.rhs` + `.hkx` model files `[measured 2026-12-30, n=1 model]`. See
+`modding-notes/2026-12-30-the-games-model-files-can-be-read-small-robots-exported.md`.
